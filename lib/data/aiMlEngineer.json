@@ -1,0 +1,1054 @@
+{
+  "slug": "ai-ml-engineer",
+  "name": "AI/ML Engineer",
+  "category": "AI / ML / Data",
+  "questions": [
+    {
+      "seq": 1,
+      "level": "beginner",
+      "topic": "Fundamentals",
+      "question": "What is the difference between AI, machine learning, and deep learning?",
+      "answer": "Artificial intelligence is the broad goal of making machines perform tasks that normally need human intelligence. Machine learning is a subset of AI where systems learn patterns from data instead of following hand-written rules. Deep learning is a subset of machine learning that uses neural networks with many layers, and it is especially strong on images, audio, and text.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "seq": 2,
+      "level": "beginner",
+      "topic": "Fundamentals",
+      "question": "What are the main types of machine learning?",
+      "answer": "The three main types are supervised learning, unsupervised learning, and reinforcement learning. Supervised learning trains on labeled examples to predict outputs, such as spam detection. Unsupervised learning finds structure in unlabeled data, such as customer clustering. Reinforcement learning trains an agent to take actions in an environment to maximize reward, as in game playing or robotics.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "seq": 3,
+      "level": "beginner",
+      "topic": "Fundamentals",
+      "question": "What is supervised learning, and what are classification and regression?",
+      "answer": "Supervised learning uses input-output pairs to learn a mapping from features to a target. If the target is a category, such as fraud or not fraud, the task is classification. If the target is a continuous number, such as house price, the task is regression. The model is judged by how well it predicts targets on data it has not seen.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "seq": 4,
+      "level": "beginner",
+      "topic": "Fundamentals",
+      "question": "What is unsupervised learning? Give two examples.",
+      "answer": "Unsupervised learning works on data without labels and tries to discover hidden structure. Clustering with k-means groups similar customers or documents together. Dimensionality reduction with PCA compresses many features into fewer ones while keeping most of the variance. It is often used for exploration, anomaly detection, and as preprocessing for other models.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "seq": 5,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is the difference between training, validation, and test sets?",
+      "answer": "The training set is used to fit the model's parameters. The validation set is used to tune hyperparameters and choose between models, so it influences decisions. The test set is held back until the very end to give an honest estimate of real-world performance. If you tune against the test set, it stops being an unbiased measure.",
+      "tags": [
+        "data",
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 6,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is overfitting and how can you detect it?",
+      "answer": "Overfitting happens when a model memorizes noise and details of the training data and therefore performs poorly on new data. You detect it when training error keeps falling while validation error stops improving or starts rising. Learning curves that show a large gap between training and validation scores are a clear sign.",
+      "tags": [
+        "basics",
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 7,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is underfitting and how do you fix it?",
+      "answer": "Underfitting means the model is too simple to capture the real pattern, so it performs badly on both training and validation data. You can fix it by using a more expressive model, adding better features, training longer, or reducing regularization. Checking that the features actually contain signal is also important.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "seq": 8,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is the bias-variance tradeoff?",
+      "answer": "Bias is error from overly simple assumptions, and variance is error from being too sensitive to the specific training sample. Simple models tend to have high bias and low variance, while complex models have low bias and high variance. The goal is to find a level of complexity where total error on unseen data is lowest.",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "seq": 9,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "How do you handle missing values in a dataset?",
+      "answer": "First understand why values are missing, since random gaps and systematic gaps need different treatment. Common options are dropping rows or columns when the loss is small, imputing with the mean, median, or mode, using model-based imputation, or adding a missing-indicator feature. Always fit the imputer on training data only to avoid leakage.",
+      "tags": [
+        "data",
+        "preprocessing"
+      ]
+    },
+    {
+      "seq": 10,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is feature scaling and why is it needed?",
+      "answer": "Feature scaling puts numeric features on comparable ranges, using methods like standardization or min-max scaling. It matters for algorithms that rely on distances or gradients, such as k-nearest neighbors, SVMs, and neural networks. Tree-based models are mostly unaffected because they split on thresholds rather than magnitudes.",
+      "tags": [
+        "preprocessing"
+      ]
+    },
+    {
+      "seq": 11,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is one-hot encoding and when would you avoid it?",
+      "answer": "One-hot encoding turns a categorical variable into binary columns, one per category, so models can use it without implying an order. It becomes a problem when a feature has thousands of categories, because it creates a huge sparse matrix. In that case target encoding, embeddings, or hashing are better choices.",
+      "tags": [
+        "preprocessing"
+      ]
+    },
+    {
+      "seq": 12,
+      "level": "beginner",
+      "topic": "Data",
+      "question": "What is data leakage and why is it dangerous?",
+      "answer": "Data leakage is when information from outside the training data, often from the future or from the target itself, sneaks into the features. The model then looks excellent during evaluation but fails in production. Typical causes are scaling on the full dataset before splitting, using features that are only known after the event, and duplicate rows across splits.",
+      "tags": [
+        "data",
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 13,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "What is a confusion matrix?",
+      "answer": "A confusion matrix is a table that counts true positives, false positives, true negatives, and false negatives for a classifier. It shows not just how often the model is right but what kind of mistakes it makes. Most classification metrics such as precision, recall, and accuracy are calculated from it.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 14,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "Explain precision and recall with an example.",
+      "answer": "Precision is the share of predicted positives that are truly positive, and recall is the share of actual positives that the model found. In a cancer screening model, high recall means few sick patients are missed, while high precision means few healthy patients are wrongly flagged. You usually trade one against the other by moving the decision threshold.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 15,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "Why is accuracy a poor metric for imbalanced data?",
+      "answer": "If only one percent of transactions are fraud, a model that always predicts not fraud scores 99 percent accuracy yet catches nothing. For imbalanced problems you should look at precision, recall, F1, PR-AUC, or cost-weighted metrics that reflect what the business actually cares about.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 16,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "What is the F1 score?",
+      "answer": "F1 is the harmonic mean of precision and recall, so it is high only when both are reasonably high. It is useful when you need a single number and classes are imbalanced. Remember that it ignores true negatives and treats precision and recall as equally important, which may not match your use case.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 17,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "What does ROC-AUC measure?",
+      "answer": "The ROC curve plots true positive rate against false positive rate across all thresholds, and AUC is the area under it. A value of 0.5 means random ranking and 1.0 means perfect ranking. It measures how well the model separates the classes regardless of threshold, but it can look overly optimistic on heavily imbalanced data.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 18,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "What are MAE, MSE, and RMSE in regression?",
+      "answer": "Mean absolute error averages the absolute differences between predictions and actual values and is easy to interpret. Mean squared error averages the squared differences and penalizes large errors heavily. RMSE is the square root of MSE and returns the error to the original units. Choose based on how costly large mistakes are.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 19,
+      "level": "beginner",
+      "topic": "Evaluation",
+      "question": "What is cross-validation and why use it?",
+      "answer": "Cross-validation splits the data into several folds, trains on all but one fold, validates on the held-out fold, and repeats so every fold is used for validation once. The average score is a more stable estimate than a single split, especially on small datasets. For time series you must use time-aware splits instead of random folds.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 20,
+      "level": "beginner",
+      "topic": "Algorithms",
+      "question": "How does linear regression work?",
+      "answer": "Linear regression models the target as a weighted sum of features plus an intercept. The weights are found by minimizing the sum of squared errors, either with a closed-form solution or gradient descent. It assumes a roughly linear relationship, and it is valued because its coefficients are easy to interpret.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 21,
+      "level": "beginner",
+      "topic": "Algorithms",
+      "question": "How does logistic regression differ from linear regression?",
+      "answer": "Logistic regression is used for classification. It applies a sigmoid function to a linear combination of features to produce a probability between 0 and 1, and it is trained by minimizing log loss. Despite its name, it is a classifier, and it makes a strong baseline for many problems.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 22,
+      "level": "beginner",
+      "topic": "Algorithms",
+      "question": "How does a decision tree make predictions?",
+      "answer": "A decision tree splits the data again and again using feature thresholds that best separate the target, measured with criteria such as Gini impurity or entropy. A prediction is made by following the splits from the root to a leaf. Trees are easy to interpret but tend to overfit if grown too deep.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 23,
+      "level": "beginner",
+      "topic": "Algorithms",
+      "question": "What is k-nearest neighbors and what are its drawbacks?",
+      "answer": "KNN predicts a point's label by looking at the k closest training points and taking a majority vote, or an average for regression. It needs no training but prediction is slow on large datasets, it is sensitive to feature scaling, and it suffers in high dimensions where distances lose meaning.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 24,
+      "level": "beginner",
+      "topic": "Algorithms",
+      "question": "What is k-means clustering?",
+      "answer": "K-means groups data into k clusters by repeatedly assigning each point to the nearest centroid and then moving each centroid to the mean of its assigned points. It stops when assignments stop changing. You must choose k in advance, it assumes roughly round clusters, and results depend on initialization.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 25,
+      "level": "beginner",
+      "topic": "Tools",
+      "question": "Why is Python so popular for machine learning?",
+      "answer": "Python has a readable syntax and a rich ecosystem, including NumPy and pandas for data work, scikit-learn for classical ML, and PyTorch and TensorFlow for deep learning. Heavy computation runs in optimized C, C++, or CUDA underneath, so you get productivity without giving up much speed.",
+      "tags": [
+        "tools",
+        "python"
+      ]
+    },
+    {
+      "seq": 26,
+      "level": "intermediate",
+      "topic": "Regularization",
+      "question": "What are L1 and L2 regularization?",
+      "answer": "Both add a penalty on model weights to the loss to reduce overfitting. L1 penalizes the absolute value of weights and tends to push some to exactly zero, which performs feature selection. L2 penalizes squared weights and shrinks them smoothly without zeroing them. Elastic net combines the two.",
+      "tags": [
+        "regularization"
+      ]
+    },
+    {
+      "seq": 27,
+      "level": "intermediate",
+      "topic": "Regularization",
+      "question": "How does dropout work in neural networks?",
+      "answer": "During training, dropout randomly sets a fraction of neuron outputs to zero on each step, which prevents neurons from relying on each other too much. This acts like training an ensemble of smaller networks. At inference time dropout is turned off and activations are scaled appropriately.",
+      "tags": [
+        "deep-learning",
+        "regularization"
+      ]
+    },
+    {
+      "seq": 28,
+      "level": "intermediate",
+      "topic": "Regularization",
+      "question": "What is early stopping?",
+      "answer": "Early stopping monitors validation loss during training and halts when it has not improved for a set number of epochs, then restores the best weights. It is a simple, effective way to prevent overfitting and saves compute. It requires a reliable validation set.",
+      "tags": [
+        "regularization"
+      ]
+    },
+    {
+      "seq": 29,
+      "level": "intermediate",
+      "topic": "Ensembles",
+      "question": "How does a random forest work?",
+      "answer": "A random forest trains many decision trees, each on a bootstrap sample of the data and using a random subset of features at each split. Predictions are combined by voting or averaging. The randomness decorrelates the trees, which reduces variance and usually gives strong performance with little tuning.",
+      "tags": [
+        "algorithms",
+        "ensembles"
+      ]
+    },
+    {
+      "seq": 30,
+      "level": "intermediate",
+      "topic": "Ensembles",
+      "question": "What is the difference between bagging and boosting?",
+      "answer": "Bagging trains models independently on resampled data and averages them, mainly reducing variance. Boosting trains models sequentially, where each new model focuses on the errors of the previous ones, mainly reducing bias. Random forests use bagging, while gradient boosting and AdaBoost use boosting.",
+      "tags": [
+        "ensembles"
+      ]
+    },
+    {
+      "seq": 31,
+      "level": "intermediate",
+      "topic": "Ensembles",
+      "question": "Why do gradient boosting models such as XGBoost and LightGBM work so well on tabular data?",
+      "answer": "They build trees one after another, each fitting the residual errors of the current ensemble using gradient descent in function space. They handle mixed feature types, missing values, and nonlinear interactions well, and include regularization and efficient implementations. On tabular data they often beat neural networks unless there is a lot of data.",
+      "tags": [
+        "ensembles",
+        "tabular"
+      ]
+    },
+    {
+      "seq": 32,
+      "level": "intermediate",
+      "topic": "Ensembles",
+      "question": "What is stacking?",
+      "answer": "Stacking trains several diverse base models, then trains a meta-model that uses their predictions as inputs. To avoid leakage, the base model predictions given to the meta-model must be out-of-fold. It can squeeze out extra accuracy but adds complexity, so it is more common in competitions than in production.",
+      "tags": [
+        "ensembles"
+      ]
+    },
+    {
+      "seq": 33,
+      "level": "intermediate",
+      "topic": "Optimization",
+      "question": "What is gradient descent?",
+      "answer": "Gradient descent minimizes a loss function by repeatedly moving the parameters in the direction opposite to the gradient. The learning rate controls the step size. Too large and training diverges, too small and it crawls. Variants like stochastic and mini-batch gradient descent use subsets of data per step for speed.",
+      "tags": [
+        "optimization"
+      ]
+    },
+    {
+      "seq": 34,
+      "level": "intermediate",
+      "topic": "Optimization",
+      "question": "Compare SGD, momentum, RMSprop, and Adam.",
+      "answer": "SGD updates using the current mini-batch gradient. Momentum adds a running average of past gradients to smooth updates and speed up travel along consistent directions. RMSprop scales each parameter's step by a running average of recent squared gradients. Adam combines momentum and RMSprop and is a robust default, though well-tuned SGD can generalize better in some vision tasks.",
+      "tags": [
+        "optimization",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 35,
+      "level": "intermediate",
+      "topic": "Optimization",
+      "question": "What are vanishing and exploding gradients?",
+      "answer": "In deep networks, gradients are multiplied through many layers during backpropagation. If the factors are smaller than one, gradients shrink toward zero and early layers stop learning. If larger than one, they blow up and training becomes unstable. Remedies include ReLU activations, careful initialization, normalization layers, residual connections, and gradient clipping.",
+      "tags": [
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 36,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "What is backpropagation?",
+      "answer": "Backpropagation computes the gradient of the loss with respect to every weight by applying the chain rule backward through the network. A forward pass computes outputs and loss, then the backward pass reuses intermediate values to get all gradients efficiently. An optimizer then uses these gradients to update the weights.",
+      "tags": [
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 37,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "Why do we need activation functions?",
+      "answer": "Without nonlinear activations, stacking linear layers collapses into a single linear transformation, so the network could never learn complex patterns. Functions like ReLU, GELU, sigmoid, and tanh introduce nonlinearity. ReLU is the common default for hidden layers because it is cheap and avoids saturation for positive inputs.",
+      "tags": [
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 38,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "What is batch normalization and what does it do?",
+      "answer": "Batch normalization normalizes each layer's inputs using the mean and variance of the current mini-batch, then applies learned scale and shift parameters. It stabilizes and speeds up training, allows higher learning rates, and has a mild regularizing effect. Layer normalization is preferred for transformers and small batches.",
+      "tags": [
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 39,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "How do convolutional neural networks work?",
+      "answer": "A CNN slides small learned filters over an image to detect local patterns such as edges, then stacks layers so later filters detect textures, parts, and objects. Weight sharing makes them efficient, and pooling or strided convolutions reduce spatial size. They exploit the fact that nearby pixels are related and that patterns can appear anywhere.",
+      "tags": [
+        "deep-learning",
+        "vision"
+      ]
+    },
+    {
+      "seq": 40,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "What are RNNs and why did LSTMs and GRUs replace plain RNNs?",
+      "answer": "Recurrent networks process sequences step by step while carrying a hidden state. Plain RNNs struggle with long-range dependencies because of vanishing gradients. LSTMs and GRUs add gates that control what to remember and forget, which lets them hold information over longer spans. Transformers have since replaced them in most large-scale tasks.",
+      "tags": [
+        "deep-learning",
+        "sequence"
+      ]
+    },
+    {
+      "seq": 41,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "What is transfer learning and when should you use it?",
+      "answer": "Transfer learning starts from a model pretrained on a large dataset and adapts it to your task, either by freezing early layers and training a new head or by fine-tuning everything with a small learning rate. It works well when you have limited labeled data and your domain is related to the pretraining data.",
+      "tags": [
+        "deep-learning",
+        "transfer"
+      ]
+    },
+    {
+      "seq": 42,
+      "level": "intermediate",
+      "topic": "Features",
+      "question": "What is feature engineering and give some examples.",
+      "answer": "Feature engineering is creating or transforming inputs so the model can learn more easily. Examples include extracting day-of-week from timestamps, ratios such as price per square foot, rolling averages for time series, text length and TF-IDF features, and interaction terms. Good features frequently matter more than the choice of algorithm.",
+      "tags": [
+        "features"
+      ]
+    },
+    {
+      "seq": 43,
+      "level": "intermediate",
+      "topic": "Features",
+      "question": "What is dimensionality reduction and when do you use PCA?",
+      "answer": "Dimensionality reduction lowers the number of features while keeping as much useful information as possible. PCA finds orthogonal directions of maximum variance and projects data onto the top ones. It helps with visualization, noise reduction, speeding up training, and combating multicollinearity, but the resulting components are harder to interpret.",
+      "tags": [
+        "features"
+      ]
+    },
+    {
+      "seq": 44,
+      "level": "intermediate",
+      "topic": "Features",
+      "question": "How do you do feature selection?",
+      "answer": "Filter methods rank features by statistics such as correlation or mutual information. Wrapper methods such as recursive feature elimination train models on feature subsets. Embedded methods, like L1 regularization or tree-based importance, select features during training. Always perform selection inside cross-validation to avoid leakage.",
+      "tags": [
+        "features"
+      ]
+    },
+    {
+      "seq": 45,
+      "level": "intermediate",
+      "topic": "Data",
+      "question": "How do you handle imbalanced classes?",
+      "answer": "Options include collecting more minority data, resampling with oversampling such as SMOTE or undersampling the majority, using class weights in the loss, choosing appropriate metrics such as PR-AUC, and tuning the decision threshold. Resample only the training set, never the validation or test data.",
+      "tags": [
+        "data",
+        "imbalance"
+      ]
+    },
+    {
+      "seq": 46,
+      "level": "intermediate",
+      "topic": "Data",
+      "question": "How do you detect and treat outliers?",
+      "answer": "Detect outliers with visualization, z-scores, the interquartile range rule, or model-based methods such as isolation forest. Before removing them, find out if they are errors or genuine rare events, because removing real signal hurts. Treatments include capping, transforming with a log, using robust models, or leaving them in.",
+      "tags": [
+        "data",
+        "preprocessing"
+      ]
+    },
+    {
+      "seq": 47,
+      "level": "intermediate",
+      "topic": "Tuning",
+      "question": "How do you tune hyperparameters efficiently?",
+      "answer": "Grid search tries every combination and is expensive. Random search samples combinations and often finds good settings faster. Bayesian optimization tools such as Optuna model which regions are promising and focus there. Use cross-validation, start with a coarse range, and tune the most influential parameters, such as learning rate or tree depth, first.",
+      "tags": [
+        "tuning"
+      ]
+    },
+    {
+      "seq": 48,
+      "level": "intermediate",
+      "topic": "Tuning",
+      "question": "What is the difference between parameters and hyperparameters?",
+      "answer": "Parameters, such as weights and biases, are learned from data during training. Hyperparameters, such as learning rate, number of layers, tree depth, and regularization strength, are set before training and control how learning happens. Hyperparameters are chosen using validation performance.",
+      "tags": [
+        "tuning"
+      ]
+    },
+    {
+      "seq": 49,
+      "level": "intermediate",
+      "topic": "Classical ML",
+      "question": "How does a support vector machine work?",
+      "answer": "An SVM finds the hyperplane that separates classes with the largest margin, and only the closest points, called support vectors, define it. With kernels such as RBF, it can learn nonlinear boundaries by implicitly mapping data to higher dimensions. It works well on medium-sized datasets but scales poorly to very large ones.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 50,
+      "level": "intermediate",
+      "topic": "Classical ML",
+      "question": "What is the Naive Bayes classifier and why is it called naive?",
+      "answer": "Naive Bayes applies Bayes' theorem to compute class probabilities, assuming that features are conditionally independent given the class. That assumption is rarely true, hence naive, but the model is fast, needs little data, and works surprisingly well for text tasks such as spam filtering.",
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "seq": 51,
+      "level": "intermediate",
+      "topic": "Time Series",
+      "question": "How is time series forecasting different from standard regression?",
+      "answer": "Time series data has temporal order, so observations are correlated and you cannot shuffle rows. You must split by time, build features such as lags and rolling statistics, and watch for trend and seasonality. Evaluation should mimic real forecasting, using walk-forward validation rather than random folds.",
+      "tags": [
+        "time-series"
+      ]
+    },
+    {
+      "seq": 52,
+      "level": "intermediate",
+      "topic": "Recommender Systems",
+      "question": "What are the main approaches to building a recommender system?",
+      "answer": "Collaborative filtering learns from user-item interactions, content-based filtering uses item attributes, and hybrid systems combine both. Modern systems often use matrix factorization or two-tower neural networks for candidate retrieval, then a ranking model. The cold-start problem for new users and items is a classic challenge.",
+      "tags": [
+        "recsys"
+      ]
+    },
+    {
+      "seq": 53,
+      "level": "intermediate",
+      "topic": "NLP",
+      "question": "What are word embeddings?",
+      "answer": "Word embeddings map words to dense vectors so that words with similar meaning are close together. Word2Vec and GloVe learn them from co-occurrence statistics, and contextual models such as BERT produce different vectors for the same word depending on its sentence. Embeddings let models work with text numerically and generalize across related words.",
+      "tags": [
+        "nlp"
+      ]
+    },
+    {
+      "seq": 54,
+      "level": "intermediate",
+      "topic": "NLP",
+      "question": "What is TF-IDF?",
+      "answer": "TF-IDF scores a word by how often it appears in a document, multiplied by how rare it is across all documents. Common words such as the get low scores, while distinctive words get high scores. It is a strong, cheap baseline for search and text classification.",
+      "tags": [
+        "nlp"
+      ]
+    },
+    {
+      "seq": 55,
+      "level": "intermediate",
+      "topic": "NLP",
+      "question": "What is tokenization and why does it matter for language models?",
+      "answer": "Tokenization splits text into units the model processes, such as words, subwords, or bytes. Subword methods such as BPE balance vocabulary size against the ability to represent rare words. Tokenization affects context length, cost, multilingual performance, and how well a model handles numbers and code.",
+      "tags": [
+        "nlp",
+        "llm"
+      ]
+    },
+    {
+      "seq": 56,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "What is the attention mechanism?",
+      "answer": "Attention lets a model weigh how relevant each part of the input is when producing each output. It computes similarity scores between a query and a set of keys, turns them into weights with a softmax, and uses them to average the values. This lets the model focus on useful context regardless of distance in the sequence.",
+      "tags": [
+        "deep-learning",
+        "transformers"
+      ]
+    },
+    {
+      "seq": 57,
+      "level": "intermediate",
+      "topic": "Deep Learning",
+      "question": "How does the transformer architecture work at a high level?",
+      "answer": "A transformer stacks blocks of multi-head self-attention and feed-forward layers, with residual connections and layer normalization. Positional information is added since attention has no built-in order. Because all tokens are processed in parallel, transformers train much faster than RNNs and scale well, which is why they power modern language and vision models.",
+      "tags": [
+        "deep-learning",
+        "transformers"
+      ]
+    },
+    {
+      "seq": 58,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What is the difference between pretraining, fine-tuning, and instruction tuning?",
+      "answer": "Pretraining teaches a model general language patterns by predicting the next token on huge text corpora. Fine-tuning continues training on a narrower dataset to specialize it. Instruction tuning fine-tunes on prompt and response pairs so the model follows instructions, and is often followed by preference-based alignment such as RLHF or DPO.",
+      "tags": [
+        "llm"
+      ]
+    },
+    {
+      "seq": 59,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What is prompt engineering and what are common techniques?",
+      "answer": "Prompt engineering is designing the input to get reliable outputs from a language model. Common techniques include giving clear instructions and a role, supplying few-shot examples, requesting step-by-step reasoning, specifying an output format such as JSON, and providing relevant context. Testing prompts against a set of examples is essential, since small changes can alter behavior.",
+      "tags": [
+        "llm",
+        "prompting"
+      ]
+    },
+    {
+      "seq": 60,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What is retrieval-augmented generation (RAG)?",
+      "answer": "RAG retrieves relevant documents from an external knowledge base and gives them to the language model as context when answering. This grounds responses in up-to-date or private data and reduces hallucination without retraining. The pipeline typically includes chunking, embedding, a vector store, retrieval, optional reranking, and generation.",
+      "tags": [
+        "llm",
+        "rag"
+      ]
+    },
+    {
+      "seq": 61,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What is a vector database and how is it used?",
+      "answer": "A vector database stores embeddings and supports fast approximate nearest neighbor search, so you can find items semantically similar to a query. It is used for RAG, semantic search, and recommendations. Index types such as HNSW trade a small amount of accuracy for large speedups. Postgres with pgvector is a common option if you already use Supabase.",
+      "tags": [
+        "llm",
+        "rag"
+      ]
+    },
+    {
+      "seq": 62,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What is hallucination in LLMs and how do you reduce it?",
+      "answer": "Hallucination is when a model produces fluent but false or unsupported statements. Reduce it by grounding answers in retrieved sources, asking the model to cite or say when it does not know, lowering temperature, constraining output formats, adding verification steps, and evaluating on factuality benchmarks relevant to your domain.",
+      "tags": [
+        "llm"
+      ]
+    },
+    {
+      "seq": 63,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What do temperature and top-p do during text generation?",
+      "answer": "Temperature rescales token probabilities before sampling. Low values make output more deterministic and focused, and high values increase randomness and variety. Top-p sampling restricts choices to the smallest set of tokens whose cumulative probability exceeds p. Use low temperature for factual or structured tasks and higher for creative ones.",
+      "tags": [
+        "llm"
+      ]
+    },
+    {
+      "seq": 64,
+      "level": "intermediate",
+      "topic": "LLM",
+      "question": "What is fine-tuning with LoRA?",
+      "answer": "LoRA freezes the original model weights and trains small low-rank matrices added to certain layers. This cuts trainable parameters and memory by orders of magnitude while achieving quality close to full fine-tuning. Adapters are small files that can be swapped per task. QLoRA adds quantization to fit larger models on modest GPUs.",
+      "tags": [
+        "llm",
+        "fine-tuning"
+      ]
+    },
+    {
+      "seq": 65,
+      "level": "intermediate",
+      "topic": "MLOps",
+      "question": "What is the typical machine learning project lifecycle?",
+      "answer": "It starts with defining the business problem and success metric, then data collection and cleaning, exploration, feature engineering, model training and evaluation, deployment, and monitoring. It is iterative, and in practice most time goes into data work and into operating the model after launch rather than into picking algorithms.",
+      "tags": [
+        "mlops"
+      ]
+    },
+    {
+      "seq": 66,
+      "level": "intermediate",
+      "topic": "MLOps",
+      "question": "How do you deploy a model as an API?",
+      "answer": "Save the trained model and its preprocessing steps together, wrap inference in a web service using a framework such as FastAPI, validate inputs, and package everything in a Docker container. Deploy to a cloud service or Kubernetes, add health checks, logging, and autoscaling, and version the model so you can roll back.",
+      "tags": [
+        "mlops",
+        "deployment"
+      ],
+      "code": "from fastapi import FastAPI\nimport joblib\n\napp = FastAPI()\nmodel = joblib.load('model.pkl')\n\n@app.post('/predict')\ndef predict(features: list[float]):\n    return {'prediction': float(model.predict([features])[0])}"
+    },
+    {
+      "seq": 67,
+      "level": "intermediate",
+      "topic": "MLOps",
+      "question": "What is experiment tracking and why is it important?",
+      "answer": "Experiment tracking records the code version, data version, hyperparameters, metrics, and artifacts for each training run using tools such as MLflow or Weights and Biases. It makes results reproducible, lets you compare runs objectively, and helps teammates understand why a particular model was chosen.",
+      "tags": [
+        "mlops"
+      ]
+    },
+    {
+      "seq": 68,
+      "level": "intermediate",
+      "topic": "MLOps",
+      "question": "What is a feature store?",
+      "answer": "A feature store is a central system that stores, versions, and serves features for both training and online inference. It prevents training-serving skew by using the same feature logic in both places, enables feature reuse across teams, and supports point-in-time correct lookups to avoid leakage.",
+      "tags": [
+        "mlops"
+      ]
+    },
+    {
+      "seq": 69,
+      "level": "intermediate",
+      "topic": "MLOps",
+      "question": "What is data drift and concept drift?",
+      "answer": "Data drift is a change in the distribution of input features compared with training data. Concept drift is a change in the relationship between inputs and the target, so the same inputs now imply different outputs. Both degrade performance. Monitor input statistics and prediction quality, and retrain when thresholds are crossed.",
+      "tags": [
+        "mlops",
+        "monitoring"
+      ]
+    },
+    {
+      "seq": 70,
+      "level": "intermediate",
+      "topic": "MLOps",
+      "question": "How do you monitor a model in production?",
+      "answer": "Track system metrics such as latency, errors, and throughput, plus data quality, input drift, prediction distribution, and, when labels arrive, real performance metrics. Set alerts, log predictions with enough context to debug, and run shadow or canary releases when changing models. Business metrics should be monitored alongside technical ones.",
+      "tags": [
+        "mlops",
+        "monitoring"
+      ]
+    },
+    {
+      "seq": 71,
+      "level": "advanced",
+      "topic": "Math",
+      "question": "Explain the maximum likelihood estimation principle.",
+      "answer": "MLE chooses the parameters that make the observed data most probable under the model. In practice you maximize the log-likelihood, which turns products into sums. Many loss functions are MLE in disguise: squared error corresponds to Gaussian noise, and cross-entropy corresponds to a categorical distribution. Adding a prior leads to maximum a posteriori estimation, which behaves like regularization.",
+      "tags": [
+        "math"
+      ]
+    },
+    {
+      "seq": 72,
+      "level": "advanced",
+      "topic": "Math",
+      "question": "Why is cross-entropy preferred over MSE for classification?",
+      "answer": "Cross-entropy matches the probabilistic view of classification and gives strong gradients when predictions are confidently wrong. With a sigmoid or softmax output, MSE gradients can become tiny when the neuron saturates, slowing learning. Cross-entropy cancels that saturation term, so training is faster and more stable.",
+      "tags": [
+        "math",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 73,
+      "level": "advanced",
+      "topic": "Math",
+      "question": "What is the curse of dimensionality?",
+      "answer": "As the number of features grows, the volume of the space grows exponentially, so data becomes sparse and distances between points become less meaningful. Models then need far more data to generalize, and methods like KNN degrade. Mitigations include feature selection, dimensionality reduction, regularization, and models that exploit structure.",
+      "tags": [
+        "math"
+      ]
+    },
+    {
+      "seq": 74,
+      "level": "advanced",
+      "topic": "Math",
+      "question": "Explain the role of the softmax function and the numerical stability trick.",
+      "answer": "Softmax converts a vector of scores into probabilities that are positive and sum to one. Computing it directly can overflow for large values, so you subtract the maximum score from all entries before exponentiating, which does not change the result. Frameworks usually combine softmax and cross-entropy into one stable operation.",
+      "tags": [
+        "math",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 75,
+      "level": "advanced",
+      "topic": "Evaluation",
+      "question": "What is probability calibration and how do you fix a miscalibrated model?",
+      "answer": "A model is calibrated if, among predictions of 0.8, about 80 percent are actually positive. Many models, including boosted trees and neural networks, are overconfident or underconfident. Check with reliability diagrams and expected calibration error, and fix with Platt scaling, isotonic regression, or temperature scaling on a held-out set.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 76,
+      "level": "advanced",
+      "topic": "Evaluation",
+      "question": "How do you design a proper A/B test for a model?",
+      "answer": "Define a primary business metric and guardrail metrics, randomize at the right unit such as user, estimate the sample size from the minimum effect worth detecting, and run for a full business cycle. Do not peek and stop early, check for sample ratio mismatch, and account for multiple comparisons. Offline gains do not always translate to online gains, so online tests are the final judge.",
+      "tags": [
+        "evaluation",
+        "experimentation"
+      ]
+    },
+    {
+      "seq": 77,
+      "level": "advanced",
+      "topic": "Evaluation",
+      "question": "Why can offline metrics disagree with online results?",
+      "answer": "Offline data is a biased snapshot: it reflects past system behavior, may have leakage, and cannot capture feedback loops, latency effects, or how users react to new outputs. The metric may also differ from the real objective. Counterfactual evaluation, careful logging, and online experiments help close the gap.",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 78,
+      "level": "advanced",
+      "topic": "Interpretability",
+      "question": "What are SHAP and LIME, and how do they differ?",
+      "answer": "Both explain individual predictions of black-box models. LIME fits a simple local surrogate model around one prediction. SHAP assigns each feature a contribution based on Shapley values from game theory, giving consistent additive attributions and supporting global summaries. SHAP is more principled but can be expensive for large models.",
+      "tags": [
+        "interpretability"
+      ]
+    },
+    {
+      "seq": 79,
+      "level": "advanced",
+      "topic": "Interpretability",
+      "question": "When would you choose an interpretable model over a more accurate black box?",
+      "answer": "In regulated or high-stakes domains such as lending, healthcare, and hiring, where decisions must be explained and audited, and when stakeholders need to trust and debug the system. A slightly less accurate but transparent model is often the better engineering choice. Post-hoc explanations help but do not fully replace inherent interpretability.",
+      "tags": [
+        "interpretability",
+        "ethics"
+      ]
+    },
+    {
+      "seq": 80,
+      "level": "advanced",
+      "topic": "Responsible AI",
+      "question": "How do you detect and mitigate bias in a model?",
+      "answer": "Measure performance and error rates across demographic groups, using metrics such as demographic parity, equalized odds, or calibration within groups, understanding that they cannot all be satisfied at once. Mitigate through better data collection, reweighting, constraints during training, or threshold adjustment, and document the trade-offs in a model card. Involve domain experts and affected stakeholders.",
+      "tags": [
+        "ethics",
+        "fairness"
+      ]
+    },
+    {
+      "seq": 81,
+      "level": "advanced",
+      "topic": "Responsible AI",
+      "question": "What privacy risks exist in machine learning and how are they addressed?",
+      "answer": "Models can memorize and leak training data, and attackers can run membership inference or model inversion attacks. Defenses include data minimization, anonymization, differential privacy during training, access controls, and federated learning where raw data stays on devices. Compliance with laws such as India's Digital Personal Data Protection Act should be part of the design.",
+      "tags": [
+        "ethics",
+        "privacy",
+        "security"
+      ]
+    },
+    {
+      "seq": 82,
+      "level": "advanced",
+      "topic": "Security",
+      "question": "What are adversarial examples?",
+      "answer": "Adversarial examples are inputs with small, often imperceptible changes crafted to make a model produce wrong outputs, such as a stop sign classified as a speed limit sign. They reveal that models rely on brittle features. Defenses include adversarial training, input preprocessing, robust architectures, and monitoring, although no defense is complete.",
+      "tags": [
+        "security",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 83,
+      "level": "advanced",
+      "topic": "Security",
+      "question": "What is prompt injection and how can you defend against it?",
+      "answer": "Prompt injection is when untrusted text, such as a web page or user message, contains instructions that hijack an LLM application's behavior. Defend by treating all external content as data rather than instructions, limiting tool permissions, validating and filtering outputs, requiring human confirmation for sensitive actions, and separating privileged context from untrusted input.",
+      "tags": [
+        "security",
+        "llm"
+      ]
+    },
+    {
+      "seq": 84,
+      "level": "advanced",
+      "topic": "Scaling",
+      "question": "How does distributed training work?",
+      "answer": "Data parallelism copies the model to several devices, gives each a different batch, and averages gradients between them. Model or tensor parallelism splits the model itself across devices when it does not fit in memory, and pipeline parallelism splits it by layers. Techniques like ZeRO and FSDP shard optimizer state and parameters to save memory.",
+      "tags": [
+        "scaling",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 85,
+      "level": "advanced",
+      "topic": "Scaling",
+      "question": "What is mixed-precision training?",
+      "answer": "Mixed precision performs most computations in 16-bit formats such as FP16 or BF16 while keeping a master copy of weights in 32-bit. It reduces memory use and speeds up training on modern GPUs. FP16 needs loss scaling to avoid underflow, while BF16 has a wider range and usually does not.",
+      "tags": [
+        "scaling",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 86,
+      "level": "advanced",
+      "topic": "Inference",
+      "question": "How do you optimize model inference for latency and cost?",
+      "answer": "Options include quantization to lower precision, pruning, knowledge distillation into a smaller model, batching requests, caching repeated results, using optimized runtimes such as ONNX Runtime or TensorRT, and choosing suitable hardware. For LLMs, add KV caching, speculative decoding, and efficient serving engines. Always measure accuracy loss against speed gains.",
+      "tags": [
+        "inference",
+        "deployment"
+      ]
+    },
+    {
+      "seq": 87,
+      "level": "advanced",
+      "topic": "Inference",
+      "question": "What is knowledge distillation?",
+      "answer": "Distillation trains a small student model to imitate a large teacher model, typically by matching the teacher's output probabilities, which carry richer information than hard labels. The student keeps much of the teacher's accuracy at a fraction of the size and latency, which makes it useful for mobile and edge deployment.",
+      "tags": [
+        "inference"
+      ]
+    },
+    {
+      "seq": 88,
+      "level": "advanced",
+      "topic": "Inference",
+      "question": "What is quantization and what are the trade-offs?",
+      "answer": "Quantization represents weights and sometimes activations with fewer bits, such as 8-bit or 4-bit integers, reducing memory and speeding up inference. Post-training quantization is quick but can lose accuracy, while quantization-aware training simulates low precision during training to preserve quality. The trade-off is a small accuracy drop for large efficiency gains.",
+      "tags": [
+        "inference",
+        "edge"
+      ]
+    },
+    {
+      "seq": 89,
+      "level": "advanced",
+      "topic": "Edge AI",
+      "question": "How would you run a model on a microcontroller or edge device?",
+      "answer": "Pick a compact architecture, quantize to int8, and convert it with a toolchain such as TensorFlow Lite for Microcontrollers or Edge Impulse. Fit within flash and RAM limits, optimize preprocessing such as feature extraction, and measure latency and power on the real hardware. TinyML projects trade model size and accuracy carefully against these constraints.",
+      "tags": [
+        "edge",
+        "tinyml"
+      ]
+    },
+    {
+      "seq": 90,
+      "level": "advanced",
+      "topic": "System Design",
+      "question": "How would you design a real-time fraud detection system?",
+      "answer": "Stream transactions through a message queue, compute fast features such as recent transaction counts from a low-latency store, and score with a model served under a strict latency budget. Combine the model with rules, handle extreme class imbalance, and route uncertain cases to human review. Log decisions for feedback labels, monitor drift, and retrain regularly since fraudsters adapt.",
+      "tags": [
+        "system-design"
+      ]
+    },
+    {
+      "seq": 91,
+      "level": "advanced",
+      "topic": "System Design",
+      "question": "How would you build a semantic search or chatbot over company documents?",
+      "answer": "Ingest and clean the documents, split them into chunks that preserve meaning, embed the chunks, and store them in a vector index with metadata. At query time, embed the question, retrieve the top results, optionally rerank, and pass them to an LLM with instructions to answer only from the context and cite sources. Evaluate retrieval and answer quality separately, and enforce access controls per user.",
+      "tags": [
+        "system-design",
+        "rag"
+      ]
+    },
+    {
+      "seq": 92,
+      "level": "advanced",
+      "topic": "System Design",
+      "question": "How do you evaluate a RAG system?",
+      "answer": "Evaluate retrieval with metrics such as recall at k and mean reciprocal rank against a labeled set of questions and relevant passages. Evaluate generation for faithfulness to the retrieved context, answer relevance, and completeness, using human review and carefully validated LLM judges. Test failure modes such as missing documents, conflicting sources, and out-of-scope questions.",
+      "tags": [
+        "rag",
+        "evaluation"
+      ]
+    },
+    {
+      "seq": 93,
+      "level": "advanced",
+      "topic": "System Design",
+      "question": "How do you handle training-serving skew?",
+      "answer": "Training-serving skew arises when features or preprocessing differ between training and production. Prevent it by sharing the same feature code or a feature store, packaging preprocessing with the model, validating schemas, logging serving features to compare with training distributions, and testing the full pipeline end to end before release.",
+      "tags": [
+        "mlops"
+      ]
+    },
+    {
+      "seq": 94,
+      "level": "advanced",
+      "topic": "LLM",
+      "question": "What is RLHF and how does DPO differ?",
+      "answer": "RLHF aligns a model with human preferences by training a reward model on human rankings of outputs, then optimizing the language model against it with reinforcement learning such as PPO. DPO skips the separate reward model and reinforcement learning loop, directly optimizing the model on preference pairs with a simple classification-style loss, which is simpler and more stable.",
+      "tags": [
+        "llm",
+        "alignment"
+      ]
+    },
+    {
+      "seq": 95,
+      "level": "advanced",
+      "topic": "LLM",
+      "question": "What are AI agents and what makes them hard to build reliably?",
+      "answer": "Agents are LLM-driven systems that plan, call tools, observe results, and iterate toward a goal. They are hard because errors compound across steps, tool outputs can be unreliable or malicious, behavior is nondeterministic, and costs and latency add up. Reliability comes from narrow scopes, clear tool schemas, guardrails, step limits, logging, human checkpoints, and thorough evaluation of whole trajectories.",
+      "tags": [
+        "llm",
+        "agents"
+      ]
+    },
+    {
+      "seq": 96,
+      "level": "advanced",
+      "topic": "Research",
+      "question": "What is self-supervised learning and why has it been so impactful?",
+      "answer": "Self-supervised learning creates training signals from the data itself, such as predicting the next word or a masked image patch, so no manual labels are needed. This allows training on enormous unlabeled datasets and produces general representations that transfer to many tasks. It is the foundation of modern language models and many vision models.",
+      "tags": [
+        "research",
+        "deep-learning"
+      ]
+    },
+    {
+      "seq": 97,
+      "level": "advanced",
+      "topic": "Research",
+      "question": "What are scaling laws?",
+      "answer": "Scaling laws describe how model loss improves predictably as you increase parameters, data, and compute. They guide decisions on how to split a compute budget between model size and training tokens, and show diminishing returns. They are empirical regularities, not guarantees, and do not capture all capabilities or data quality effects.",
+      "tags": [
+        "research",
+        "llm"
+      ]
+    },
+    {
+      "seq": 98,
+      "level": "advanced",
+      "topic": "Research",
+      "question": "What is the difference between generative and discriminative models?",
+      "answer": "Discriminative models learn the boundary or conditional probability of labels given inputs, such as logistic regression or a classifier network. Generative models learn how the data itself is distributed so they can sample new examples, such as GANs, VAEs, diffusion models, and language models. Generative models can also be used for classification but are often harder to train.",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "seq": 99,
+      "level": "advanced",
+      "topic": "Career",
+      "question": "How do you decide whether a problem needs machine learning at all?",
+      "answer": "Start with whether a simple rule, query, or heuristic solves it well enough. Machine learning fits when patterns are too complex to hand-code, enough representative data exists, errors are tolerable, and the system can be monitored and maintained. Build a simple baseline first, because the extra complexity must clearly earn its cost.",
+      "tags": [
+        "career",
+        "judgment"
+      ]
+    },
+    {
+      "seq": 100,
+      "level": "advanced",
+      "topic": "Career",
+      "question": "Walk me through how you would take a vague business request to a deployed model.",
+      "answer": "Clarify the goal and translate it into a measurable prediction target and success metric with stakeholders. Audit available data and risks, build a quick baseline, and iterate on features and models with proper validation. Test with an A/B experiment, deploy behind an API with monitoring and a rollback plan, then set up retraining and feedback collection. Communicate trade-offs and results clearly at every stage.",
+      "tags": [
+        "career",
+        "system-design"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 354">
+  <defs>
+    <linearGradient id="navy" x1="20" y1="14" x2="328" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071936"/>
+      <stop offset="1" stop-color="#06132D"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="84" y1="114" x2="268" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D8BFF"/>
+      <stop offset=".52" stop-color="#1763E8"/>
+      <stop offset="1" stop-color="#0643BD"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="228" y1="169" x2="280" y2="243" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3483F4"/>
+      <stop offset="1" stop-color="#0E51CA"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="7" width="340" height="340" rx="60" fill="url(#navy)"/>
+  <path fill="url(#blue)" d="M74 174c0-10 7-17 19-23L235 89v59L74 256v-82Z"/>
+  <path fill="url(#blue)" d="M74 257c11-18 25-29 44-39l101-32v59L74 321v-64Z"/>
+  <path fill="url(#facet)" d="m235 148 39 24c8 5 12 13 12 23v42c0 10-5 18-14 23l-54 31-31-19 59-35c7-4 10-10 10-18v-36l-21-13v-22Z"/>
+  <path fill="#07162F" d="m74 256 161-108v24L91 282c-8 6-14 15-17 25v-51Z"/>
+  <path fill="#0B2C67" fill-opacity=".72" d="m218 222 29 18-60 35-30-19 61-34Z"/>
+</svg>

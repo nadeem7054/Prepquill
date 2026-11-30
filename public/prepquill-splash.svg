@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-labelledby="title">
+  <title id="title">Prepquill splash screen</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1080" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111C32"/>
+      <stop offset="1" stop-color="#07142D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(650 0 0 620 540 800)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4169E1" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#4169E1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue" x1="84" y1="114" x2="268" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D8BFF"/>
+      <stop offset=".52" stop-color="#1763E8"/>
+      <stop offset="1" stop-color="#0643BD"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="228" y1="169" x2="280" y2="243" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3483F4"/>
+      <stop offset="1" stop-color="#0E51CA"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1080v1920H0z"/>
+  <path fill="url(#glow)" d="M0 0h1080v1920H0z"/>
+  <path fill="#1C3F91" fill-opacity=".26" d="M0 0h425C362 205 208 356 0 438V0Z"/>
+  <path fill="#244FB2" fill-opacity=".2" d="M1080 1920H625c107-173 264-312 455-391v391Z"/>
+  <g transform="translate(260 530) scale(1.55)">
+    <path fill="url(#blue)" d="M74 174c0-10 7-17 19-23L235 89v59L74 256v-82Z"/>
+    <path fill="url(#blue)" d="M74 257c11-18 25-29 44-39l101-32v59L74 321v-64Z"/>
+    <path fill="url(#facet)" d="m235 148 39 24c8 5 12 13 12 23v42c0 10-5 18-14 23l-54 31-31-19 59-35c7-4 10-10 10-18v-36l-21-13v-22Z"/>
+    <path fill="#07162F" d="m74 256 161-108v24L91 282c-8 6-14 15-17 25v-51Z"/>
+    <path fill="#0B2C67" fill-opacity=".72" d="m218 222 29 18-60 35-30-19 61-34Z"/>
+  </g>
+  <text x="540" y="1165" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="84" font-weight="700" letter-spacing="-2">Prepquill</text>
+  <text x="540" y="1230" text-anchor="middle" fill="#CBD5E1" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34">Prepare smarter. Interview better.</text>
+</svg>
