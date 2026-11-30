@@ -1,66 +1,128 @@
 # Prepquill
 
-Prepquill supports offline practice without Gemini or Supabase credentials. Interview questions, progress, bookmarks, and preparation status are saved locally; when Supabase is configured, the app also syncs them to the cloud. Local feedback uses key-concept coverage and is not Gemini-generated feedback.
+Prepquill is an interview preparation platform for practising technical and behavioural questions by role and experience level. It combines structured question banks, timed interview sessions, progress tracking, bookmarks, and optional AI feedback in a responsive web app that can also be packaged for Android.
 
-## Run locally in a browser
+## Features
 
-```powershell
+- **Role-specific preparation** — choose a role and experience level, then study relevant questions.
+- **Searchable question bank** — find questions by keyword and category, with prepared answers and explanations.
+- **Timed practice** — simulate interview pressure with or without a timer.
+- **Coding practice** — work through coding problems in a dedicated practice area.
+- **AI feedback** — receive feedback on written answers when Gemini is configured.
+- **Progress tracking** — monitor streaks, saved sessions, preparation progress, and weak areas.
+- **Offline-ready practice** — use local storage without Supabase or Gemini credentials.
+- **Cloud sync** — optionally sync progress and account data with Supabase.
+- **Android support** — build the app as a native Android package with Capacitor.
+
+## Tech Stack
+
+- Next.js 16 and React 18
+- TypeScript
+- Tailwind CSS
+- Supabase authentication and cloud storage
+- Google Gemini API
+- Capacitor 8 for Android
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Install and run
+
+```bash
 npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+For a fully local experience without cloud or AI configuration:
+
+```bash
 npm run dev:local
 ```
 
-Open `http://localhost:3000`.
+## Environment Variables
 
-## Enable Supabase cloud storage
+Copy `.env.example` to `.env.local`:
 
-The currently configured Supabase project has the database schema applied, Email sign-in enabled, email confirmation required, and anonymous sign-ins disabled. Its Site URL is `http://localhost:3000`, with these Redirect URLs:
-   - `http://localhost:3000/auth/callback`
-   - `http://localhost:3000/auth/callback?flow=recovery`
-   - `http://localhost:3000/login` (keep this for verification links sent by older web builds)
-   - `com.prepquill.ai://auth/callback`
-   - `com.prepquill.ai://auth/callback?flow=recovery`
+```dotenv
+GEMINI_API_KEY=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-When deploying the web app, change the Site URL to its HTTPS origin and add `https://<your-deployed-domain>/auth/callback`, `https://<your-deployed-domain>/auth/callback?flow=recovery`, and `https://<your-deployed-domain>/login` to the Redirect URLs. Add preview domains explicitly if needed.
+- `GEMINI_API_KEY` enables AI answer feedback and is only read by server-side API routes.
+- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` enable email authentication and cloud sync.
 
-For a different Supabase project, enable Email sign-in and email confirmation, configure the local/native URLs above, then run `supabase-schema.sql` in its SQL Editor. The script creates the user-owned profiles, session, answer, chat, message, bookmark, and learned-question tables, enables RLS, backfills any existing session answers, and adds sessions/chats/messages to the Realtime publication. It is safe to rerun after schema updates.
+Never use a Supabase service-role or secret key in a `NEXT_PUBLIC_` variable.
 
-Add the project URL and publishable/anon key to `.env.local`:
+## Supabase Setup
 
-   ```dotenv
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-or-legacy-anon-key
-   GEMINI_API_KEY=your-gemini-api-key
-   ```
+1. Create or select a Supabase project.
+2. Enable Email authentication.
+3. Run `supabase-schema.sql` in the Supabase SQL Editor.
+4. Add the project URL and publishable or legacy anon key to `.env.local`.
+5. Restart the development server.
 
-   The Gemini key is read only by server API routes; never prefix it with `NEXT_PUBLIC_` or store it in a Supabase table. The Supabase anon key is designed to be public and is protected by row-level security. The app does not use a service-role key; remove it from this app's runtime environment unless a separate trusted server task requires it.
+Configure the following redirect URLs in Supabase Authentication settings:
 
-Restart the Next.js server with `npm run dev`. New users create an email-and-password account at `/login`; after verification, the app establishes the session and syncs local practice history without asking them to sign in again. The app accepts Supabase signup OTP codes with `verifyOtp` and also supports confirmation links.
+- `http://localhost:3000/auth/callback`
+- `http://localhost:3000/auth/callback?flow=recovery`
+- `http://localhost:3000/login`
+- `com.prepquill.ai://auth/callback`
+- `com.prepquill.ai://auth/callback?flow=recovery`
 
-Supabase's default email sender currently uses a confirmation link, and its template is locked until custom SMTP is configured (or the project is upgraded). To send a code, configure SMTP under **Authentication → Emails → SMTP Settings**, then edit **Authentication → Emails → Templates → Confirm sign up** to include `{{ .Token }}`. Until that is done, users should tap the confirmation link in the email; the app handles both paths. Do not put SMTP credentials in the client or commit them to this repository.
+For a deployed web app, replace the local origins with the deployed HTTPS domain.
 
-The app falls back to local storage when Supabase is not configured. Use `npm run dev:local` for offline scoring without Gemini; Supabase sync remains available when its credentials are configured.
+The app falls back to browser local storage when Supabase is not configured.
 
-## Run on Android with Capacitor
+## Android Build
 
-Install Android Studio and its Android SDK first. Make sure a JDK is available to Gradle and `ANDROID_HOME` points to the Android SDK. Create an emulator in Android Studio or connect an Android device with USB debugging enabled.
+Install Android Studio, the Android SDK, and a compatible JDK. Set `ANDROID_HOME` to your Android SDK location.
 
-Build the static, API-free app and sync it into the native Android project:
+Build and sync the static app:
 
-```powershell
-npm install
+```bash
 npm run cap:sync
 ```
 
-Open the native project in Android Studio:
+Open the Android project in Android Studio:
 
-```powershell
+```bash
 npm run cap:open
 ```
 
-Or build and launch directly on an available emulator/device:
+Or build and run on a connected device or emulator:
 
-```powershell
+```bash
 npm run cap:run:android
 ```
 
-The Android application ID is `com.prepquill.ai`. The Capacitor config pins the Android WebView origin scheme to `https` (`https://localhost`); the separate email-auth deep-link callback is `com.prepquill.ai://auth/callback`, registered in `AndroidManifest.xml` and handled through `@capacitor/app`. To enable Supabase account sync in the Android build, provide the public Supabase URL and anon key in the build environment before running `npm run cap:sync`. The Capacitor build packages static app pages and excludes Next.js API routes, so Gemini-backed features (including Hindi/Hinglish generation and feedback) require a hosted Next.js backend. Offline practice continues to work in English. Keep the Gemini key on that server; never commit `.env.local` or place secrets in the Android app. This repository has no iOS native project; if one is added, register the same `com.prepquill.ai` URL scheme in its URL Types.
+The Android application ID is `com.prepquill.ai`.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run dev:local` | Start in local/offline mode |
+| `npm run build` | Create a production web build |
+| `npm run build:capacitor` | Export the app for Capacitor |
+| `npm run cap:sync` | Build and sync the Android project |
+| `npm run cap:open` | Open Android Studio |
+| `npm run cap:run:android` | Build and launch on Android |
+
+## Project Structure
+
+```text
+app/          Next.js routes and pages
+components/   Reusable UI components
+lib/          State, persistence, and application helpers
+public/       Static assets
+android/      Capacitor Android project
+supabase-schema.sql  Database and row-level-security setup
+```
